@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block sidebar %}
+    <a href="/customer/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="/customer/transactions" class="active"><i class="bi bi-clock-history me-2"></i>Transactions</a>
+    <a href="/customer/loans"><i class="bi bi-cash-coin me-2"></i>Loans</a>
+{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Transaction History</h4>
+<div class="card stat-card">
+    <table class="table table-hover mb-0">
+        <thead class="table-light"><tr><th>Date</th><th>Account</th><th>Type</th><th>Amount</th><th>Balance After</th><th>Description</th></tr></thead>
+        <tbody>
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t.transaction_date.strftime('%d %b %Y, %I:%M %p') }}</td>
+            <td>{{ t.account_number }}</td>
+            <td><span class="badge bg-{{ 'success' if t.transaction_type in ['deposit','transfer_in'] else 'danger' }}">{{ t.transaction_type }}</span></td>
+            <td>₹{{ "%.2f"|format(t.amount) }}</td>
+            <td>₹{{ "%.2f"|format(t.balance_after) }}</td>
+            <td>{{ t.description }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">No transactions yet</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

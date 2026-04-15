@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block sidebar %}
+    <a href="/admin/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="/admin/customers"><i class="bi bi-people me-2"></i>Customers</a>
+    <a href="/admin/create_customer"><i class="bi bi-person-plus me-2"></i>New Customer</a>
+    <a href="/admin/create_account"><i class="bi bi-plus-circle me-2"></i>New Account</a>
+    <a href="/admin/loans"><i class="bi bi-cash-coin me-2"></i>Loans</a>
+{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">All Customers</h4>
+<div class="card stat-card">
+    <table class="table table-hover mb-0">
+        <thead class="table-light"><tr><th>Name</th><th>Email</th><th>Phone</th><th>Accounts</th><th>Joined</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for c in customers %}
+        <tr>
+            <td>{{ c.full_name }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.phone }}</td>
+            <td>{{ c.account_count }}</td>
+            <td>{{ c.created_at.strftime('%d %b %Y') }}</td>
+            <td><span class="badge bg-{{ 'success' if c.is_active else 'secondary' }}">{{ 'Active' if c.is_active else 'Inactive' }}</span></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

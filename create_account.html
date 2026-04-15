@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block sidebar %}
+    <a href="/admin/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="/admin/customers"><i class="bi bi-people me-2"></i>Customers</a>
+    <a href="/admin/create_customer"><i class="bi bi-person-plus me-2"></i>New Customer</a>
+    <a href="/admin/create_account" class="active"><i class="bi bi-plus-circle me-2"></i>New Account</a>
+    <a href="/admin/loans"><i class="bi bi-cash-coin me-2"></i>Loans</a>
+{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Create New Account for Existing Customer</h4>
+<div class="card stat-card p-4">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-12">
+                <label class="form-label">Select Customer</label>
+                <select name="customer_id" class="form-select" required>
+                    <option value="">-- Select a customer --</option>
+                    {% for c in customers %}
+                    <option value="{{ c.customer_id }}">{{ c.full_name }} ({{ c.email }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Account Type</label>
+                <select name="account_type" class="form-select">
+                    <option value="savings">Savings (4% interest)</option>
+                    <option value="current">Current (2% interest)</option>
+                    <option value="fixed_deposit">Fixed Deposit (7% interest)</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Initial Deposit (₹)</label>
+                <input type="number" name="initial_balance" class="form-control" placeholder="0" min="0">
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary px-5">Create Account</button>
+                <a href="/admin/customers" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block sidebar %}
+    <a href="/admin/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="/admin/customers" class="active"><i class="bi bi-people me-2"></i>Customers</a>
+    <a href="/admin/create_customer"><i class="bi bi-person-plus me-2"></i>New Customer</a>
+    <a href="/admin/create_account"><i class="bi bi-plus-circle me-2"></i>New Account</a>
+    <a href="/admin/loans"><i class="bi bi-cash-coin me-2"></i>Loans</a>
+{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Create New Customer</h4>
+<div class="card stat-card p-4">
+    <form method="POST">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Full Name</label>
+                <input type="text" name="full_name" class="form-control" placeholder="John Doe" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" placeholder="john@email.com" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Phone</label>
+                <input type="text" name="phone" class="form-control" placeholder="9876543210" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" name="dob" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">National ID</label>
+                <input type="text" name="national_id" class="form-control" placeholder="ABCD1234567" required>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Address</label>
+                <textarea name="address" class="form-control" rows="2"></textarea>
+            </div>
+
+            <hr class="my-2">
+            <h6 class="fw-bold">Account Details</h6>
+
+            <div class="col-md-6">
+                <label class="form-label">Account Type</label>
+                <select name="account_type" class="form-select">
+                    <option value="savings">Savings (4% interest)</option>
+                    <option value="current">Current (2% interest)</option>
+                    <option value="fixed_deposit">Fixed Deposit (7% interest)</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Initial Deposit (₹)</label>
+                <input type="number" name="initial_balance" class="form-control" placeholder="0" min="0">
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary px-5">Create Customer & Account</button>
+                <a href="/admin/customers" class="btn btn-outline-secondary ms-2">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

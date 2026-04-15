@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block sidebar %}
+    <a href="/customer/dashboard" class="active"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+    <a href="/customer/transactions"><i class="bi bi-clock-history me-2"></i>Transactions</a>
+    <a href="/customer/loans"><i class="bi bi-cash-coin me-2"></i>Loans</a>
+{% endblock %}
+{% block content %}
+<h4 class="fw-bold mb-4">Welcome back, {{ session.user_name }} 👋</h4>
+
+{% for acc in accounts %}
+<div class="card stat-card mb-3 p-3">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <small class="text-muted">{{ acc.account_type | title }} Account</small>
+            <h6 class="mb-0">{{ acc.account_number }} — {{ acc.branch_name }}</h6>
+        </div>
+        <h4 class="text-primary fw-bold">₹{{ "%.2f"|format(acc.balance) }}</h4>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <h6 class="text-muted">Deposit</h6>
+            <form method="POST" action="/customer/deposit">
+                <input type="hidden" name="account_id" value="{{ acc.account_id }}">
+                <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" name="amount" class="form-control" placeholder="Amount" min="1" required>
+                    <button class="btn btn-success" type="submit">Deposit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <h6 class="text-muted">Withdraw</h6>
+            <form method="POST" action="/customer/withdraw">
+                <input type="hidden" name="account_id" value="{{ acc.account_id }}">
+                <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" name="amount" class="form-control" placeholder="Amount" min="1" required>
+                    <button class="btn btn-warning" type="submit">Withdraw</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card p-3">
+            <h6 class="text-muted">Transfer</h6>
+            <form method="POST" action="/customer/transfer">
+                <input type="hidden" name="account_id" value="{{ acc.account_id }}">
+                <input type="text" name="to_account_number" class="form-control mb-1" placeholder="To Account No." required>
+                <div class="input-group">
+                    <span class="input-group-text">₹</span>
+                    <input type="number" name="amount" class="form-control" placeholder="Amount" min="1" required>
+                    <button class="btn btn-primary" type="submit">Send</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<h6 class="fw-bold mb-3">Recent Transactions</h6>
+<div class="card stat-card">
+    <table class="table table-hover mb-0">
+        <thead class="table-light"><tr><th>Date</th><th>Account</th><th>Type</th><th>Amount</th><th>Balance After</th></tr></thead>
+        <tbody>
+        {% for t in recent_txns %}
+        <tr>
+            <td>{{ t.transaction_date.strftime('%d %b %Y, %I:%M %p') }}</td>
+            <td>{{ t.account_number }}</td>
+            <td><span class="badge bg-{{ 'success' if t.transaction_type == 'deposit' or t.transaction_type == 'transfer_in' else 'danger' }}">{{ t.transaction_type }}</span></td>
+            <td>₹{{ "%.2f"|format(t.amount) }}</td>
+            <td>₹{{ "%.2f"|format(t.balance_after) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">No transactions yet</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
